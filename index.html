@@ -2,89 +2,51 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link
-      href="https://fonts.cdnfonts.com/css/vag-rounded-std"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.cdnfonts.com/css/din-next-lt-pro"
-      rel="stylesheet"
-    />
-    <title>🚨 Caso Forense</title>
+    <link href="https://fonts.cdnfonts.com/css/vag-rounded-std" rel="stylesheet" />
+    <link href="https://fonts.cdnfonts.com/css/din-next-lt-pro" rel="stylesheet" />
+    <title>🚨 Caso Forense ADN</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <div class="container">
-      <h1 id="typewriter"></h1>
 
-      <p>
-        Ocurrió un robo en una joyería de la ciudad. El ladrón tenía una máscara
-        por ello no se identifica su rostro, pero al romper una vitrina de
-        diamantes, se cortó y dejó una pequeña muestra de sangre en la escena
-        del crimen. En el laboratorio forense se extrajo el ADN de esa muestra.
-        La policía identificó a 4 sospechosos y les tomó muestras para analizar
-        su información genética.
-      </p>
-      <h2>
-        🔎Tu misión: Analiza el ADN de cada sospechoso y descubre quién es el
-        culpable.
-      </h2>
+      <h1 id="typewriter">🚨 CASO FORENSE: EL ROBO DE LA JOYERÍA 💎</h1>
+
+      <!-- 🔬 BLOQUE 2 COLUMNAS -->
       <div class="info-section">
 
-  <div class="info-text">
-  <div class="rules">
-    <h3>📌 Regla de complementariedad de Watson-Crick</h3>
+        <!-- 📌 IZQUIERDA -->
+        <div class="info-text">
+          <h3>📌 Complementariedad ADN</h3>
 
-    <div class="bases">
-      <p>
-        <span class="base A">A</span>
-        <span class="name">(Adenina)</span>
+          <div class="rules">
+            <p><span class="base A">A</span> ↔ <span class="base T">T</span></p>
+            <p><span class="base G">G</span> ↔ <span class="base C">C</span></p>
+          </div>
+        </div>
 
-        <span class="arrow">↔</span>
+        <!-- 🔬 DERECHA -->
+        <div class="evidence">
+          <h3>🔬 ADN encontrado</h3>
+          <img src="adn.png" class="dna-image" />
+        </div>
 
-        <span class="base T">T</span>
-        <span class="name">(Timina)</span>
-      </p>
+      </div>
 
-      <p>
-        <span class="base G">G</span>
-        <span class="name">(Guanina)</span>
-
-        <span class="arrow">↔</span>
-
-        <span class="base C">C</span>
-        <span class="name">(Citosina)</span>
-      </p>
-    </div>
-  </div>
-
-  <div class="evidence">
-  <h2>🔬 ADN encontrado</h2>
-
-  <img src="adn.png" alt="Estructura de ADN encontrado" class="dna-image">
-
-</div>
-</div>
-
-  <!-- 👇 IMAGEN -->
-  <div class="info-image">
-    <img src="robo.gif" alt="Escena del robo">
-  </div>
-
-</div>
+      <h2 class="subtitle">🕵️ Sospechosos</h2>
 
       <div id="suspects"></div>
 
-      <div id="result"></div>
     </div>
 
     <div id="modal" class="modal hidden">
-  <div class="modal-content">
-    <h2>ANÁLISIS GENÉTICO COMPLETADO</h2>
-    <p id="modal-text"></p>
-    <button onclick="closeModal()">Cerrar</button>
-  </div>
-</div>
+      <div class="modal-content">
+        <h2>RESULTADO FORENSE</h2>
+        <p id="modal-text"></p>
+        <button onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

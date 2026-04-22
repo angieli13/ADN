@@ -51,18 +51,32 @@ function createSuspects() {
     const name = document.createElement("h3");
     name.textContent = "🕵️ " + s.name;
 
-    // cadena superior
+    // 🔬 CADENA SUPERIOR
     const top = document.createElement("div");
-    top.className = "dna";
-    top.textContent = "5' - " + s.top.split("").join(" ") + " - 3'";
+    top.className = "dna top-dna";
 
-    // cadena inferior
+    const startTop = document.createElement("span");
+    startTop.textContent = "5' - ";
+    top.appendChild(startTop);
+
+    s.top.split("").forEach((base) => {
+      const b = document.createElement("span");
+      b.className = "guide-base";
+      b.textContent = base;
+      top.appendChild(b);
+    });
+
+    const endTop = document.createElement("span");
+    endTop.textContent = " - 3'";
+    top.appendChild(endTop);
+
+    // 🧬 CADENA INFERIOR
     const bottom = document.createElement("div");
     bottom.className = "dna";
 
-    const start = document.createElement("span");
-    start.textContent = "3' - ";
-    bottom.appendChild(start);
+    const startBottom = document.createElement("span");
+    startBottom.textContent = "3' - ";
+    bottom.appendChild(startBottom);
 
     const zones = [];
 
@@ -78,7 +92,7 @@ function createSuspects() {
 
         const origen = window.dragged.parentNode;
 
-        // SI YA HAY UNA BASE → INTERCAMBIO
+        // intercambio si ya hay base
         if (z.firstChild) {
           const temp = z.firstChild;
           origen.appendChild(temp);
@@ -91,11 +105,11 @@ function createSuspects() {
       zones.push(z);
     });
 
-    const end = document.createElement("span");
-    end.textContent = " - 5'";
-    bottom.appendChild(end);
+    const endBottom = document.createElement("span");
+    endBottom.textContent = " - 5'";
+    bottom.appendChild(endBottom);
 
-    // BANCO
+    // 🧪 BANCO DE BASES
     const bank = document.createElement("div");
 
     const bases = s.top.split("").map(complement);
@@ -114,7 +128,7 @@ function createSuspects() {
       bank.appendChild(el);
     });
 
-    // BOTÓN
+    // 🔎 BOTÓN
     const btn = document.createElement("button");
     btn.textContent = "🔎 Marcar como sospechoso";
 
@@ -129,34 +143,26 @@ function createSuspects() {
 
       const correct = s.top.split("").map(complement).join("");
 
-      div.classList.remove("correct", "incorrect");
-
       if (result.length !== correct.length) {
-        div.classList.add("incorrect");
         alert("⚠️ Completa toda la cadena");
         return;
       }
 
       if (result !== correct) {
-        div.classList.add("incorrect");
         alert("❌ ADN incorrecto");
         return;
       }
 
       div.classList.add("correct");
 
-      // 🚨 ahora sí: culpable Miguel por orientación correcta
       if (s.top === evidence) {
         showModal(`
-  Secuencia validada correctamente.<br><br>
+          Secuencia validada correctamente.<br><br>
 
-  La cadena de ADN reconstruida coincide con la evidencia forense
-  en orientación 5' → 3'.<br><br>
+          Coincidencia exacta con la evidencia forense (5' → 3').<br><br>
 
-  El análisis comparativo confirma una correspondencia exacta con el perfil genético de <b>${s.name}</b>.<br><br>
-
-  <span style="color:#00d4ff;">Conclusión:</span> Coincidencia total. Individuo identificado como responsable del evento investigado.
-`);
+          <span style="color:#00d4ff;">Conclusión:</span> ${s.name} es el responsable del evento investigado.
+        `);
       } else {
         alert("❌ No coincide con la evidencia");
       }
@@ -174,6 +180,7 @@ function createSuspects() {
 
 createSuspects();
 
+// MODAL
 function showModal(text) {
   const modal = document.getElementById("modal");
   const modalText = document.getElementById("modal-text");
