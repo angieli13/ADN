@@ -1,0 +1,290 @@
+body {
+  font-family: "DIN Next LT Pro", sans-serif;
+  background: #3a6ea5;
+  color: #3a3a3a;
+  text-align: center;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* TÍTULOS */
+h1,
+h2,
+h3 {
+  font-family: "VAG Rounded Std", sans-serif;
+  color: #1f2a44;
+}
+
+/* TEXTO */
+p {
+  font-size: 18px;
+}
+/* ✨ EFECTO MÁQUINA DE ESCRIBIR */
+#typewriter {
+  font-family: "VAG Rounded Std", sans-serif;
+  font-size: 32px;
+  color: #1f2a44;
+
+  border-right: 3px solid #1f2a44; /* cursor */
+  white-space: nowrap;
+  overflow: hidden;
+
+  display: inline-block; /* 👈 IMPORTANTE */
+
+  animation: blinkCursor 0.8s infinite;
+}
+/* ADN */
+.dna {
+  font-size: 26px;
+  letter-spacing: 8px;
+  margin: 10px 0;
+  font-weight: bold;
+}
+.dna-image {
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+  display: block;
+  border: 2px solid #cbe8e6;
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 20px rgba(0, 255, 204, 0.3),
+    0 0 35px rgba(0, 0, 0, 0.4);
+
+  animation: float 3s ease-in-out infinite;
+}
+
+/* TARJETAS */
+.suspect {
+  border: 2px solid #cbe8e6;
+  margin: 25px;
+  padding: 20px;
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 12px rgba(203, 232, 230, 0.6),
+    0 0 25px rgba(0, 255, 204, 0.3);
+
+  animation: glowPulse 2.5s infinite;
+  transition: 0.3s;
+}
+
+.suspect:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 35px #00ffcc;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+  }
+}
+
+/* ZONAS */
+.dropzone {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 45px;
+  height: 45px;
+  border: 2px dashed #cbe8e6;
+  margin: 4px;
+  font-size: 22px;
+}
+
+/* BASES */
+.base {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 4px;
+  cursor: grab;
+  border-radius: 6px;
+  font-size: 18px;
+  transition: 0.2s;
+}
+
+.base:hover {
+  transform: scale(1.2);
+}
+
+.A {
+  background: #ff6b6b;
+}
+.T {
+  background: #4dabf7;
+}
+.G {
+  background: #69db7c;
+}
+.C {
+  background: #ffd43b;
+  color: black;
+}
+
+.name {
+  color: #9fb3c8;
+  font-size: 14px;
+  margin-left: 2px;
+}
+
+.dna-line {
+  font-family: "Courier New", monospace;
+  letter-spacing: 3px;
+  font-size: 16px;
+  color: #cbe8e6;
+  margin: 5px 0;
+}
+/* BOTÓN */
+button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #ff6b6b;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+button:hover {
+  background: #ff8787;
+}
+
+/* RESULTADOS */
+.correct {
+  border-color: #00ff88 !important;
+  box-shadow: 0 0 25px #00ff88 !important;
+}
+
+.incorrect {
+  border-color: red !important;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.info-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.info-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.info-image {
+  flex: 1;
+  text-align: center;
+}
+
+.info-image img {
+  max-width: 100%;
+  width: 300px;
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(0, 255, 204, 0.4);
+
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ✨ EFECTO FLOTANTE */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #0b1a2a;
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  color: #e6f1ff;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.4);
+  animation: fadeIn 0.4s ease;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #00d4ff;
+  letter-spacing: 1px;
+}
+
+.modal-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c9d6e2;
+}
+
+.modal-content button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #00d4ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
